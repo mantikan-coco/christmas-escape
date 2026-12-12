@@ -4,11 +4,11 @@
 #game{isolation:isolate} #buttons button:focus-visible{outline:2px solid white} .fade{animation:fade .65s both}@keyframes fade{from{opacity:0}to{opacity:1}}.introLine{animation:fade 1.5s both;animation-delay:var(--delay)} .snow{animation:snow 24s linear infinite;animation-delay:var(--delay)}@keyframes snow{from{transform:translateY(-650px)}to{transform:translateY(650px)}}.shine{animation:shine .75s both;animation-delay:var(--delay)}@keyframes shine{0%{filter:none}50%{filter:drop-shadow(0 0 10px gold)}100%{filter:drop-shadow(0 0 4px #ffdc76)}}.magic{animation:magic 1.3s both}@keyframes magic{from{opacity:0}to{opacity:1}}.twinkle{animation:twinkle 1.8s infinite alternate;animation-delay:var(--delay)}@keyframes twinkle{from{opacity:.25}to{opacity:1}}.startBtn{animation:fade 1.4s 8.5s both;background:#923b32;border:1px solid #e9c48a;border-radius:9px;font-size:20px;font-family:Georgia,serif} @media(prefers-reduced-motion:reduce){.introLine,.startBtn,.fade{animation:none}.snow,.twinkle{animation:none}}
  .pickup{position:absolute;z-index:10;pointer-events:none;display:grid;place-items:center;color:#fff1d0;font-weight:900;font-family:system-ui;text-shadow:0 2px #965321;background:transparent;border:0;border-radius:12px;box-shadow:none;-webkit-text-stroke:2px #ad713b;filter:drop-shadow(0 0 10px #ffe8a0);transform:translate(-50%,-50%)} .replay{background:#795035;border:1px solid #c5a16b;border-radius:8px;font-size:15px}  .scriptText{font-family:"Snell Roundhand","Segoe Script","Brush Script MT",Georgia,serif;font-style:italic}.jpText{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif}.endingLine{animation:fade 1.5s both;animation-delay:var(--delay)}.doorSwing{transform-origin:55px 20px;transform-box:view-box;animation:doorSwing 1.8s ease-in-out both}@keyframes doorSwing{from{transform:scaleX(1)}to{transform:scaleX(.06)}}.doorLight{animation:doorLight 2.1s ease-in both}@keyframes doorLight{0%{opacity:0}45%{opacity:.2}100%{opacity:1}}.rewardReveal{animation:fade .65s both}@media(prefers-reduced-motion:reduce){.endingLine,.doorSwing,.doorLight,.rewardReveal{animation:none}} .introLine.scriptText,.endScript{font-family:"Dancing Script","Segoe Print","Comic Sans MS",cursive;font-style:normal;font-weight:600}.introLine.jpText,.endJapanese{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN",sans-serif;font-weight:500}.testReplay{background:#923b32;border:1px solid #e9c48a;border-radius:9px;font-size:20px;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-weight:700}.startBtn{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-weight:700}.finalGlow{animation:finalGlow 2.7s ease-in-out both}@keyframes finalGlow{0%{opacity:0}40%{opacity:.15}100%{opacity:1}}
 .finalEnter{animation:fade 1.15s ease-out both}
-.goldStar{transform-box:fill-box;transform-origin:center;animation:goldStar 3.4s ease-in-out infinite;animation-delay:var(--delay)}
-@keyframes goldStar{0%,100%{opacity:.15;transform:scale(.65)}45%{opacity:.95;transform:scale(1.1)}70%{opacity:.4;transform:scale(.85)}}
-.goldOrb{animation:goldOrb 4.5s ease-in-out infinite alternate;animation-delay:var(--delay)}
-@keyframes goldOrb{from{opacity:.22}to{opacity:.8}}
-@media(prefers-reduced-motion:reduce){.finalGlow,.finalEnter,.goldStar,.goldOrb{animation:none}}
+.lightParticle{opacity:0;animation:lightPulse var(--duration) ease-in-out infinite;animation-delay:var(--delay)}
+@keyframes lightPulse{0%,15%,100%{opacity:0}36%{opacity:.95}52%{opacity:.32}70%{opacity:0}}
+.lightHaze{animation:lightHaze 6s ease-in-out infinite alternate;animation-delay:var(--delay)}
+@keyframes lightHaze{from{opacity:.12}to{opacity:.65}}
+@media(prefers-reduced-motion:reduce){.finalGlow,.finalEnter,.lightParticle,.lightHaze{animation:none}.lightParticle{opacity:.35}.lightHaze{opacity:.25}}
 </style></head><body><main id="game"><svg id="art" viewBox="0 0 360 640" role="img" aria-label="クリスマスの小屋"></svg><div id="buttons"></div></main><script>
 'use strict';
 const art=document.querySelector('#art'), layer=document.querySelector('#buttons');
@@ -100,11 +100,19 @@ const viewOverlay=(name)=>`<image href="${name}" x="0" y="0" width="360" height=
 function testLetter(id){return id==='s2'?'S':(id||'').toUpperCase()}
 function renderTestFinal(){let s=R(0,0,360,640,'#211a16')+`<image href="view3_door_up.png" x="0" y="0" width="360" height="594" preserveAspectRatio="xMidYMid meet"/>`;for(let i=0;i<9;i++){const x=(207+i*83.5)*360/1086,y=(594-1448*360/1086)/2+752*360/1086,id=testSlots[i];if(id){const item=cookieArt(id,x,y,24);s+=testFinishing?`<g class="shine" style="--delay:${i*.06}s">${item}</g>`:item; if(!testFinishing)button('plate-'+i,'文字を外す '+testLetter(id),x-13,y-17,26,34,()=>{testSlots[i]=null;saveTestCookies();render()});}}if(!testFinishing)button('final-back','部屋に戻る',145,535,70,55,()=>{testFinal=false;render()},'▼\uFE0E');art.innerHTML=s+testInventory();}
 function finalGold(){
- let s='<defs><radialGradient id="finalAura"><stop offset="0" stop-color="#d7a35b" stop-opacity=".24"/><stop offset="1" stop-color="#30251c" stop-opacity="0"/></radialGradient><radialGradient id="goldOrbFill"><stop offset="0" stop-color="#fff4cd" stop-opacity=".7"/><stop offset=".35" stop-color="#f6d99b" stop-opacity=".24"/><stop offset="1" stop-color="#e6bb6b" stop-opacity="0"/></radialGradient></defs>';
+ let s='<defs><radialGradient id="finalAura"><stop offset="0" stop-color="#d7a35b" stop-opacity=".17"/><stop offset="1" stop-color="#30251c" stop-opacity="0"/></radialGradient><radialGradient id="lightBloom"><stop offset="0" stop-color="#fff9e8" stop-opacity=".98"/><stop offset=".12" stop-color="#fff4cc" stop-opacity=".9"/><stop offset=".35" stop-color="#ffdc8f" stop-opacity=".32"/><stop offset="1" stop-color="#f8cb77" stop-opacity="0"/></radialGradient><radialGradient id="softHaze"><stop offset="0" stop-color="#f2cf8c" stop-opacity=".28"/><stop offset="1" stop-color="#eac070" stop-opacity="0"/></radialGradient></defs>';
  s+='<ellipse cx="180" cy="130" rx="250" ry="260" fill="url(#finalAura)"/>';
- const stars=[[36,48,7],[89,37,4],[277,49,7],[324,80,5],[29,121,4],[331,148,9],[40,205,6],[318,224,5],[23,270,8],[337,286,6],[25,380,4],[338,408,8],[23,485,7],[337,508,5],[48,548,9],[312,558,7],[75,590,5],[285,599,8],[180,608,4]];
- stars.forEach(([x,y,r],i)=>{s+=`<g transform="translate(${x} ${y})"><g class="goldStar" style="--delay:-${i*.43}s"><path d="M0 ${-r} Q1 -1 ${r*.7} 0 Q1 1 0 ${r} Q-1 1 ${-r*.7} 0 Q-1 -1 0 ${-r}Z" fill="#ffe3a2"/><circle r="1.2" fill="#fffbea"/></g></g>`});
- [[19,67,24],[337,190,20],[45,253,24],[320,519,28],[65,571,19],[292,44,25],[16,432,16],[345,349,20],[180,18,22]].forEach(([x,y,r],i)=>{s+=`<circle class="goldOrb" style="--delay:-${i*.61}s" cx="${x}" cy="${y}" r="${r}" fill="url(#goldOrbFill)"/>`});
+ const points=[];
+ for(let i=0;i<48;i++){
+   const x=12+(i*73+19)%336,y=14+(i*109+37)%612;
+   if(y>275&&y<510&&x>28&&x<332)continue;
+   points.push([x,y,2.5+(i%5)*1.2]);
+ }
+ points.forEach(([x,y,r],i)=>{
+   const d=2.6+(i%7)*.43,delay=-((i*1.71)%d);
+   s+=`<g class="lightParticle" style="--duration:${d}s;--delay:${delay}s"><circle cx="${x}" cy="${y}" r="${r*2.4}" fill="url(#lightBloom)"/><circle cx="${x}" cy="${y}" r="${.6+i%3*.32}" fill="#fffdf2"/>${i%6===0?`<ellipse cx="${x}" cy="${y}" rx="${r*3.2}" ry=".9" fill="url(#lightBloom)"/><ellipse cx="${x}" cy="${y}" rx=".9" ry="${r*2.5}" fill="url(#lightBloom)"/>`:''}</g>`;
+ });
+ [[19,67,20],[337,190,22],[45,253,21],[320,519,29],[65,571,25],[292,44,24],[16,432,21],[345,349,20],[180,18,24]].forEach(([x,y,r],i)=>{s+=`<circle class="lightHaze" style="--delay:-${i*.73}s" cx="${x}" cy="${y}" r="${r}" fill="url(#softHaze)"/>`});
  return s;
 }
 function renderTestWin(){
