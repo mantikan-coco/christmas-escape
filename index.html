@@ -123,7 +123,7 @@ function renderTestWin(){
  const ink='#62432e';const route=['1','2','3'].includes(requestedId)?requestedId:'1';
  let mystery='';
  if(route==='1'){
- mystery+=T(180,346,'A = 1　 B = 2　 C = 3 …',15,ink);
+ mystery+=T(180,346,'A = 1',15,ink);
  ['16','15','19','20'].forEach((n,i)=>{const x=75+i*70;mystery+=T(x,387,n,24,ink)+R(x-19,416,38,35,'none','#b4996d',4)});
  }else if(route==='2'){
  mystery+=T(180,345,'最初の文字をつなげてね',15,ink);
