@@ -130,7 +130,6 @@ function renderTestWin(){
  mystery+=`<g transform="translate(${x} 411) rotate(${angle})"><text x="0" y="0" font-size="43" text-anchor="middle" dominant-baseline="central">${emoji}</text></g>`;
  });
  }else{
- mystery+=T(180,345,'英語の最初の文字をつなげてね',14,ink);
  ['⛄','🏠','🍊','🥚','⭐'].forEach((n,i)=>{const x=62+i*59;mystery+=T(x,390,n,28,ink)+R(x-15,420,30,34,'none','#b4996d',4)});
  }
  art.innerHTML=R(0,0,360,640,'#30251c')+`<g class="${testEndingReveal?'finalEnter':''}">`+finalGold()+R(19,28,322,584,'none','#96764c',9)
