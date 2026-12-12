@@ -126,8 +126,9 @@ function renderTestWin(){
  mystery+=T(180,346,'A = 1',15,ink);
  ['16','15','19','20'].forEach((n,i)=>{const x=75+i*70;mystery+=T(x,387,n,24,ink)+R(x-19,416,38,35,'none','#b4996d',4)});
  }else if(route==='2'){
- mystery+=T(180,345,'最初の文字をつなげてね',15,ink);
- ['🧊','🥚','🌙'].forEach((n,i)=>{const x=84+i*96;mystery+=T(x,384,n,29,ink)+T(x,414,['こおり','たまご','つき'][i],16,ink)+R(x-18,437,36,30,'none','#b4996d',4)});
+ [['🐙',98,180],['🐙',180,0],['🍩',262,180]].forEach(([emoji,x,angle])=>{
+ mystery+=`<g transform="translate(${x} 411) rotate(${angle})"><text x="0" y="0" font-size="43" text-anchor="middle" dominant-baseline="central">${emoji}</text></g>`;
+ });
  }else{
  mystery+=T(180,345,'英語の最初の文字をつなげてね',14,ink);
  ['⛄','🏠','🍊','🥚','⭐'].forEach((n,i)=>{const x=62+i*59;mystery+=T(x,390,n,28,ink)+R(x-15,420,30,34,'none','#b4996d',4)});
