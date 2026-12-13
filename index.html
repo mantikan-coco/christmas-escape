@@ -59,7 +59,7 @@ function inventory(active=false){let s=R(0,594,360,46,'#30241e')+R(0,594,360,2,'
 function shake(){art.classList.remove('shake');void art.offsetWidth;art.classList.add('shake')}
 function snow(){
  let s='<defs><radialGradient id="softSnow"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".65" stop-color="#fff" stop-opacity=".96"/><stop offset=".86" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="nearSnow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".38" stop-color="#fff" stop-opacity=".7"/><stop offset=".75" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>';
- for(let i=0;i<46;i++){
+ for(let i=0;i<32;i++){
  const near=i%7===0,x=6+(i*83+17)%348,r=near?8+(i%4)*1.2:2.5+(i%6)*.85,fall=near?9+(i%5)*1.5:14+(i%9)*1.4,delay=-fall*((i*137+61)%641)/641,opacity=near?.56:.55+(i%5)*.1;
  s+=`<g class="snow" style="--fall:${fall}s;--delay:${delay}s;--still:${(i*137+61)%640}px"><g class="snowDrift" style="--sway:${4+i%5}s;--delay:-${i*.73}s"><circle cx="${x}" cy="0" r="${r}" fill="url(#${near?'nearSnow':'softSnow'})" opacity="${opacity}"/></g></g>`;
  }return s
