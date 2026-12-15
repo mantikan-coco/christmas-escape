@@ -149,11 +149,11 @@ function renderTestWin(){
  if(route==='1'){
  mystery+=T(180,346,'A = 1',15,ink);
  ['16','15','19','20'].forEach((n,i)=>{const x=75+i*70;mystery+=T(x,387,n,24,ink)+R(x-19,416,38,35,'none','#b4996d',4)});
- }else if(route==='2'){
+ }else if(route==='3'){
  [['🐙',98,180],['🐙',180,0],['🍩',262,180]].forEach(([emoji,x,angle])=>{
  mystery+=`<g transform="translate(${x} 411) rotate(${angle})"><text x="0" y="0" font-size="43" text-anchor="middle" dominant-baseline="central">${emoji}</text></g>`;
  });
- }else if(route==='3'){
+ }else if(route==='2'){
  ['⛄','🏠','🍊','🥚','⭐'].forEach((n,i)=>{const x=62+i*59;mystery+=T(x,390,n,28,ink)+R(x-15,420,30,34,'none','#b4996d',4)});
  }
  art.innerHTML=R(0,0,360,640,'#30251c')+`<g class="${testEndingReveal?'finalEnter':''}">`+finalGold()+R(19,28,322,584,'none','#96764c',9)
